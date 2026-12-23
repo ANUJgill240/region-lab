@@ -53,3 +53,10 @@ assert all(np.isfinite(float(v)) for v in metrics.values())
 payload = dict(metrics=metrics, options=options)
 (out / 'results.js').write_text('const results = ' + json.dumps(payload, allow_nan=False, default=float) + ';', encoding='utf8')
 print(metrics)
+
+# Serving artifact
+import joblib
+bundle = None
+example = dict(pixels=[[[210,45,20],[215,50,25]],[[20,50,210],[25,45,210]]], clusters=2)
+joblib.dump(bundle, "model.joblib", compress=3)
+Path("sample.json").write_text(json.dumps(example, indent=2), encoding="utf8")
